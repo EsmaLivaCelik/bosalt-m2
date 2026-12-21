@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>7. Sınıf Fen Bilimleri - Boşaltım Sistemi | Esma Liva Çelik</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #ccfbf1;
+            --primary-dark: #115e59;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.55;
+            padding-bottom: 84px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #ffffff;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .title-group h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .title-group p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .student-badge {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 6px 10px;
+            text-align: right;
+            font-size: 0.72rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+
+        .student-badge strong {
+            display: block;
+            font-size: 0.8rem;
+            color: #fef08a;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .organ-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .organ-btn {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .organ-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .svg-container {
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+        }
+
+        .organ-part {
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .organ-part:hover {
+            opacity: 0.85;
+        }
+
+        .info-panel {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .info-panel h3 {
+            font-size: 0.98rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .info-panel p {
+            color: #1e293b;
+            font-size: 0.88rem;
+        }
+
+        .step-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+            background: var(--bg);
+            transition: all 0.25s;
+        }
+
+        .step-box.highlight {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: scale(1.01);
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:active {
+            background: var(--primary-dark);
+        }
+
+        .aux-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .aux-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: var(--bg);
+        }
+
+        .aux-item strong {
+            color: var(--primary-dark);
+            display: block;
+            font-size: 0.92rem;
+            margin-bottom: 3px;
+        }
+
+        .quiz-option {
+            width: 100%;
+            text-align: left;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #dcfce7;
+            color: #14532d;
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px;
+            z-index: 60;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 10px;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-icon {
+            font-size: 1.15rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="title-group">
+            <h1>Boşaltım Sistemi</h1>
+            <p>7. Sınıf Fen Bilimleri • Maarif Modeli</p>
+        </div>
+        <div class="student-badge">
+            <strong>Esma Liva Çelik</strong>
+            7-A • Hatice Mehmet Ekşioğlu O.O.
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- 1. KONU ANLATIMI -->
+    <section id="tab-konu" class="section active">
+        <div class="card">
+            <span class="tag">Maarif Modeli • Temel Kavramlar</span>
+            <div class="card-title">Boşaltım Nedir?</div>
+            <p>Hücrelerimizde yaşamsal faaliyetler sonucunda oluşan <strong>su, tuz, üre ve karbondioksit</strong> gibi atık maddelerin vücut dışına atılmasına <strong>boşaltım</strong> denir. Boşaltım, vücudun iç dengesini (homeostazi) korur.</p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Boşaltıma Yardımcı Organlar</span>
+            <div class="card-title">Diğer Organların Görevleri</div>
+            <div class="aux-list">
+                <div class="aux-item">
+                    <strong>🫁 Akciğerler</strong>
+                    <p>Kanın içindeki <strong>karbondioksit</strong> ve <strong>su buharını</strong> soluk verme yoluyla dışarı atar.</p>
+                </div>
+                <div class="aux-item">
+                    <strong>🧬 Deri</strong>
+                    <p>Vücuttaki fazla <strong>suyu ve tuzu</strong> terleme yoluyla dışarı atarak vücut sıcaklığını dengeler.</p>
+                </div>
+                <div class="aux-item">
+                    <strong>🩺 Karaciğer</strong>
+                    <p>Proteinlerin sindirimi sonucu oluşan çok zehirli <strong>amonyağı</strong> daha az zararlı olan <strong>üreye</strong> dönüştürür.</p>
+                </div>
+                <div class="aux-item">
+                    <strong>🌀 Kalın Bağırsak</strong>
+                    <p>Sindirim atıklarını, safrayı ve fazla suyun bir kısmını dışkı yoluyla vücuttan uzaklaştırır.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="tag">Sistem Sağlığı</span>
+            <div class="card-title">Böbrek Sağlığımızı Nasıl Koruruz?</div>
+            <p>• Günde en az <strong>2 - 2,5 litre su</strong> içmeliyiz.<br>
+               • Aşırı tuzlu, baharatlı ve asitli yiyeceklerden kaçınmalıyız.<br>
+               • İdrarımızı uzun süre tutmamalıyız.<br>
+               • Böbreklerimizi ve bel bölgemizi soğuktan korumalıyız.<br>
+               • Bilinçsiz ilaç kullanmamalıyız.</p>
+        </div>
+    </section>
+
+    <!-- 2. İNTERAKTİF MODEL -->
+    <section id="tab-model" class="section">
+        <div class="card">
+            <span class="tag">Etkileşimli Organ Modeli</span>
+            <div class="card-title">Organa Dokun ve Görevini İncele</div>
+            <p>Aşağıdaki modelde veya butonlarda bir organa dokunarak görevini görebilirsin.</p>
+
+            <div class="svg-container">
+                <svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Üreterler -->
+                    <path id="svg-ureter" class="organ-part" onclick="selectOrgan('ureter')" d="M82 85 Q82 145 106 185" stroke="#eab308" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path class="organ-part" onclick="selectOrgan('ureter')" d="M158 85 Q158 145 134 185" stroke="#eab308" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+                    <!-- Damarlar -->
+                    <path d="M84 55 L105 55" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M84 65 L105 65" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M156 55 L135 55" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M156 65 L135 65" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+
+                    <!-- Böbrekler -->
+                    <path id="svg-bobrek" class="organ-part" onclick="selectOrgan('bobrek')" d="M68 20 C35 20, 32 100, 68 100 C85 100, 88 80, 82 65 C78 58, 78 52, 82 45 C88 30, 85 20, 68 20 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/>
+                    <path class="organ-part" onclick="selectOrgan('bobrek')" d="M172 20 C205 20, 208 100, 172 100 C155 100, 152 80, 158 65 C162 58, 162 52, 158 45 C152 30, 155 20, 172 20 Z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/>
+
+                    <!-- İdrar Kesesi -->
+                    <path id="svg-mesane" class="organ-part" onclick="selectOrgan('mesane')" d="M90 182 C90 170, 150 170, 150 182 C155 205, 138 228, 120 232 C102 228, 85 205, 90 182 Z" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/>
+
+                    <!-- Üretra -->
+                    <path id="svg-uretra" class="organ-part" onclick="selectOrgan('uretra')" d="M115 231 L117 265 L123 265 L125 231 Z" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="info-panel" id="organ-info">
+                <h3>1. Böbrekler</h3>
+                <p>Kanı süzerek içindeki üre, fazla su ve madensel tuzları ayırır ve <strong>idrarı oluşturur</strong>. Fasulye şeklinde, bel hizasında iki tanedir.</p>
+            </div>
+
+            <div class="organ-grid">
+                <button class="organ-btn active" id="btn-bobrek" onclick="selectOrgan('bobrek')">Böbrekler</button>
+                <button class="organ-btn" id="btn-ureter" onclick="selectOrgan('ureter')">Üreter (İdrar Borusu)</button>
+                <button class="organ-btn" id="btn-mesane" onclick="selectOrgan('mesane')">İdrar Kesesi (Mesane)</button>
+                <button class="organ-btn" id="btn-uretra" onclick="selectOrgan('uretra')">Üretra (İdrar Kanalı)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. İDRAR YOLU SİMÜLASYONU -->
+    <section id="tab-simulasyon" class="section">
+        <div class="card">
+            <span class="tag">Adım Adım Süreç</span>
+            <div class="card-title">İdrarın Vücuttan Atılma Yolu</div>
+            <p>Aşağıdaki butona basarak kanın süzülmesinden idrarın atılmasına kadar geçen 4 aşamayı sırayla takip et.</p>
+
+            <div id="step-1" class="step-box highlight">
+                <div class="step-num">1</div>
+                <div>
+                    <strong>Böbrekler (Süzme ve Oluşum)</strong>
+                    <p>Böbrek atardamarı ile gelen kirli kan süzülür; yararlı maddeler geri emilir, atıklarla <strong>idrar</strong> oluşur.</p>
+                </div>
+            </div>
+
+            <div id="step-2" class="step-box">
+                <div class="step-num">2</div>
+                <div>
+                    <strong>Üreter / İdrar Borusu (Taşıma)</strong>
+                    <p>Böbreklerde oluşan idrar, ince uzun borular olan üreter ile idrar kesesine taşınır.</p>
+                </div>
+            </div>
+
+            <div id="step-3" class="step-box">
+                <div class="step-num">3</div>
+                <div>
+                    <strong>İdrar Kesesi / Mesane (Depolama)</strong>
+                    <p>Esnek kaslı yapıdaki kesede idrar bir süre geçici olarak depolanır.</p>
+                </div>
+            </div>
+
+            <div id="step-4" class="step-box">
+                <div class="step-num">4</div>
+                <div>
+                    <strong>Üretra / İdrar Kanalı (Dışarı Atım)</strong>
+                    <p>Kese dolduğunda idrar, üretra adı verilen kanal ile vücut dışına atılır.</p>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="nextSimStep()">Sonraki Aşamaya Geç ➔</button>
+        </div>
+    </section>
+
+    <!-- 4. MİNİ TEST -->
+    <section id="tab-quiz" class="section">
+        <div class="card">
+            <span class="tag" id="quiz-progress">Soru 1 / 5</span>
+            <div class="card-title" id="quiz-question">Soru yükleniyor...</div>
+            <div id="quiz-options"></div>
+            <p id="quiz-feedback" style="margin-top: 8px; font-weight: 600;"></p>
+            <button class="btn-primary" id="quiz-next-btn" style="display:none;" onclick="nextQuestion()">Sonraki Soru ➔</button>
+        </div>
+    </section>
+</main>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('konu', this)">
+        <span class="nav-icon">📘</span>
+        <span>Konu</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('model', this)">
+        <span class="nav-icon">🫀</span>
+        <span>Model</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('simulasyon', this)">
+        <span class="nav-icon">🔄</span>
+        <span>Yolculuk</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('quiz', this)">
+        <span class="nav-icon">✅</span>
+        <span>Mini Test</span>
+    </button>
+</nav>
+
+<script>
+    function switchTab(tabId, btnElement) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        document.getElementById('tab-' + tabId).classList.add('active');
+        btnElement.classList.add('active');
+    }
+
+    const organData = {
+        bobrek: {
+            title: "1. Böbrekler",
+            desc: "Kanı süzerek içindeki üre, fazla su ve madensel tuzları ayırır ve <strong>idrarı oluşturur</strong>. Fasulye şeklinde, bel hizasında iki tanedir."
+        },
+        ureter: {
+            title: "2. Üreter (İdrar Borusu)",
+            desc: "Böbreklerde oluşan idrarı <strong>idrar kesesine taşıyan</strong> ince ve kaslı borulardır. Her böbrekten birer tane çıkar."
+        },
+        mesane: {
+            title: "3. İdrar Kesesi (Mesane)",
+            desc: "Üreterden gelen idrarın vücut dışına atılmadan önce <strong>geçici olarak depolandığı</strong> esnek, kaslı kesedir."
+        },
+        uretra: {
+            title: "4. Üretra (İdrar Kanalı)",
+            desc: "İdrar kesesinde biriken idrarın <strong>vücut dışına atılmasını</strong> sağlayan son kanaldır."
+        }
+    };
+
+    function selectOrgan(key) {
+        document.querySelectorAll('.organ-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-' + key).classList.add('active');
+        const info = document.getElementById('organ-info');
+        info.innerHTML = `<h3>${organData[key].title}</h3><p>${organData[key].desc}</p>`;
+    }
+
+    let currentStep = 1;
+    function nextSimStep() {
+        currentStep = currentStep >= 4 ? 1 : currentStep + 1;
+        for (let i = 1; i <= 4; i++) {
+            const el = document.getElementById('step-' + i);
+            if (i === currentStep) {
+                el.classList.add('highlight');
+            } else {
+                el.classList.remove('highlight');
+            }
+        }
+    }
+
+    const questions = [
+        {
+            q: "Aşağıdakilerden hangisi böbreklerde oluşan idrarı idrar kesesine taşır?",
+            options: ["Üretra", "Üreter", "Böbrek atardamarı", "Karaciğer"],
+            answer: 1
+        },
+        {
+            q: "Zehirli bir madde olan amonyağı daha az zararlı olan üreye dönüştüren yardımcı organ hangisidir?",
+            options: ["Akciğer", "Deri", "Karaciğer", "Kalın bağırsak"],
+            answer: 2
+        },
+        {
+            q: "İdrarın vücuttan atılma sırası hangi seçenekte doğru verilmiştir?",
+            options: [
+                "Böbrek → Üreter → İdrar Kesesi → Üretra",
+                "Böbrek → Üretra → İdrar Kesesi → Üreter",
+                "İdrar Kesesi → Böbrek → Üreter → Üretra",
+                "Üreter → Böbrek → Üretra → İdrar Kesesi"
+            ],
+            answer: 0
+        },
+        {
+            q: "Akciğerler boşaltıma hangi atık maddeleri uzaklaştırarak yardımcı olur?",
+            options: ["Üre ve tuz", "Karbondioksit ve su buharı", "Safra ve su", "Amonyak ve tuz"],
+            answer: 1
+        },
+        {
+            q: "Sağlıklı bir insanın böbreklerinden süzülen idrarda aşağıdakilerden hangisinin bulunması beklenmez?",
+            options: ["Su", "Üre", "Tuz", "Glikoz (Şeker) ve Kan Hücreleri"],
+            answer: 3
+        }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function loadQuestion() {
+        answered = false;
+        const item = questions[qIndex];
+        document.getElementById('quiz-progress').textContent = `Soru ${qIndex + 1} / ${questions.length}`;
+        document.getElementById('quiz-question').textContent = item.q;
+        document.getElementById('quiz-feedback').textContent = "";
+        document.getElementById('quiz-next-btn').style.display = "none";
+
+        const optsDiv = document.getElementById('quiz-options');
+        optsDiv.innerHTML = "";
+        item.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option';
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(idx, btn);
+            optsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected, btn) {
+        if (answered) return;
+        answered = true;
+        const correctIdx = questions[qIndex].answer;
+        const allBtns = document.querySelectorAll('.quiz-option');
+
+        if (selected === correctIdx) {
+            btn.classList.add('correct');
+            score++;
+            document.getElementById('quiz-feedback').style.color = "#16a34a";
+            document.getElementById('quiz-feedback').textContent = "Tebrikler, doğru cevap!";
+        } else {
+            btn.classList.add('wrong');
+            allBtns[correctIdx].classList.add('correct');
+            document.getElementById('quiz-feedback').style.color = "#dc2626";
+            document.getElementById('quiz-feedback').textContent = "Yanlış cevap. Doğru seçenek yeşil ile işaretlendi.";
+        }
+
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.style.display = "block";
+        nextBtn.textContent = qIndex < questions.length - 1 ? "Sonraki Soru ➔" : "Sonucu Gör";
+    }
+
+    function nextQuestion() {
+        qIndex++;
+        if (qIndex < questions.length) {
+            loadQuestion();
+        } else {
+            document.getElementById('quiz-progress').textContent = "Test Tamamlandı";
+            document.getElementById('quiz-question').textContent = `Harika iş çıkardın Esma Liva! Skorun: ${score} / ${questions.length}`;
+            document.getElementById('quiz-options').innerHTML = "";
+            document.getElementById('quiz-feedback').textContent = "";
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = "Testi Tekrar Çöz ↻";
+            nextBtn.onclick = () => {
+                qIndex = 0;
+                score = 0;
+                nextBtn.onclick = nextQuestion;
+                loadQuestion();
+            };
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
